@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healtek Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0078D4", // Vibrant blue from the screenshot
+                        "background-light": "#0078D4", // The splash screen background is the primary color essentially
+                        "background-dark": "#0B1120", // Dark mode alternative
+                        "card-light": "#FFFFFF",
+                        "card-dark": "#1E293B",
+                        "logo-blue": "#0078D4",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem", // Rounded corners for the card
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                },
+            },
+        };
+    </script>
+<style>.loader-dots div {
+            animation-timing-function: cubic-bezier(0, 1, 1, 0);
+        }
+        .loader-dots div:nth-child(1) {
+            left: 8px;
+            animation: loader-dots1 0.6s infinite;
+        }
+        .loader-dots div:nth-child(2) {
+            left: 8px;
+            animation: loader-dots2 0.6s infinite;
+        }
+        .loader-dots div:nth-child(3) {
+            left: 32px;
+            animation: loader-dots2 0.6s infinite;
+        }
+        .loader-dots div:nth-child(4) {
+            left: 56px;
+            animation: loader-dots3 0.6s infinite;
+        }
+        @keyframes loader-dots1 {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        @keyframes loader-dots3 {
+            0% { transform: scale(1); }
+            100% { transform: scale(0); }
+        }
+        @keyframes loader-dots2 {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(24px, 0); }
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center relative overflow-hidden transition-colors duration-500">
+<div class="absolute inset-0 overflow-hidden">
+<img src="images/1000885634.jpg.png" alt="Healtek background" class="absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-10"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-light/60 via-transparent to-transparent dark:from-background-dark/80"></div>
+</div>
+<main class="relative z-10 w-full max-w-md p-6 flex flex-col items-center justify-center animate-fade-in-up">
+<div class="bg-card-light dark:bg-card-dark p-12 rounded-3xl shadow-2xl flex flex-col items-center justify-center w-64 h-64 mx-auto mb-8 transition-all duration-300 hover:scale-105 hover:shadow-xl">
+<div class="w-24 h-24 mb-4 relative">
+<img src="images/1000885634.jpg.png" alt="Healtek Logo" class="w-full h-full object-contain rounded-lg"/>
+</div>
+<h1 class="text-logo-blue dark:text-blue-400 font-bold tracking-[0.2em] text-sm uppercase">Healtek</h1>
+</div>
+<div class="mt-4 flex flex-col items-center space-y-3">
+<div class="loader-dots relative w-20 h-5">
+<div class="absolute top-0 w-3 h-3 rounded-full bg-white dark:bg-blue-400"></div>
+<div class="absolute top-0 w-3 h-3 rounded-full bg-white dark:bg-blue-400"></div>
+<div class="absolute top-0 w-3 h-3 rounded-full bg-white dark:bg-blue-400"></div>
+<div class="absolute top-0 w-3 h-3 rounded-full bg-white dark:bg-blue-400"></div>
+</div>
+<p class="text-white/80 dark:text-gray-400 text-xs font-medium tracking-wide animate-pulse">Initializing System...</p>
+</div>
+</main>
+
+<a href="signup.html" class="fixed bottom-8 right-8 z-50 group">
+<div class="bg-white dark:bg-card-dark p-4 rounded-full shadow-2xl hover:shadow-xl transition-all duration-300 hover:scale-110 flex items-center justify-center">
+<svg class="w-6 h-6 text-logo-blue dark:text-blue-400 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 7l5 5m0 0l-5 5m5-5H6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+</a>
+
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healtek - Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0EA5E9",
+              "primary-hover": "#0284C7",
+              "background-light": "#F8FAFC",
+              "background-dark": "#0F172A",
+              "card-light": "#FFFFFF",
+              "card-dark": "#1E293B",
+            },
+            fontFamily: {
+              display: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+
+<!-- Header -->
+<div class="bg-white dark:bg-card-dark shadow-sm border-b border-gray-200 dark:border-gray-700">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <div class="flex items-center space-x-4">
+        <button onclick="history.back()" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+          <span class="material-icons text-gray-600 dark:text-gray-300">arrow_back</span>
+        </button>
+        <h1 class="text-xl font-semibold text-gray-900 dark:text-white">Profile Settings</h1>
+      </div>
+      <div class="flex items-center space-x-2">
+        <button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+          <span class="material-icons text-gray-600 dark:text-gray-300 dark:hidden">dark_mode</span>
+          <span class="material-icons text-gray-300 hidden dark:block">light_mode</span>
+        </button>
+        <button onclick="logout()" class="p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900 transition-colors" title="Logout">
+          <span class="material-icons text-red-600 dark:text-red-400">logout</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-4xl mx-auto p-6">
+  <!-- Profile Photo Section -->
+  <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 mb-6">
+    <div class="flex flex-col items-center">
+      <div class="relative mb-4">
+        <div id="profileImageContainer" class="w-32 h-32 rounded-full bg-gradient-to-br from-primary/20 to-blue-600/20 flex items-center justify-center overflow-hidden border-4 border-white dark:border-gray-700 shadow-lg">
+          <span class="material-icons text-5xl text-primary">person</span>
+        </div>
+        <button id="uploadBtn" class="absolute -bottom-2 -right-2 p-3 bg-primary hover:bg-primary-hover rounded-full text-white shadow-lg transition-all hover:scale-105">
+          <span class="material-icons text-lg">camera_alt</span>
+        </button>
+        <input type="file" id="photoInput" accept="image/*" class="hidden"/>
+      </div>
+      <h2 id="profileName" class="text-xl font-semibold text-gray-900 dark:text-white">John Doe</h2>
+      <p id="profileEmail" class="text-sm text-gray-500 dark:text-gray-400">john.doe@example.com</p>
+    </div>
+  </div>
+
+  <!-- Personal Information -->
+  <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 mb-6">
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+      <span class="material-icons text-primary mr-2">person_outline</span>
+      Personal Information
+    </h3>
+    
+    <form id="profileForm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
+          <input type="text" id="fullName" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" required/>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+          <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" required/>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number</label>
+          <div class="flex">
+            <select id="countryCode" class="px-3 py-3 rounded-l-lg border border-r-0 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary outline-none">
+              <option value="+1">🇺🇸 +1</option>
+              <option value="+44">🇬🇧 +44</option>
+              <option value="+234">🇳🇬 +234</option>
+            </select>
+            <input type="tel" id="phone" class="flex-1 px-4 py-3 rounded-r-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" required/>
+          </div>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gender</label>
+          <select id="gender" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all">
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Date of Birth</label>
+          <input type="date" id="dob" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all" required/>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Location</label>
+          <input type="text" id="location" placeholder="City, Country" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"/>
+        </div>
+      </div>
+      
+      <div class="mt-6">
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Bio</label>
+        <textarea id="bio" rows="4" placeholder="Tell us about yourself..." class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"></textarea>
+      </div>
+    </form>
+  </div>
+
+  <!-- Security Settings -->
+  <div class="bg-card-light dark:bg-card-dark rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-8 mb-6">
+    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-6 flex items-center">
+      <span class="material-icons text-primary mr-2">security</span>
+      Security Settings
+    </h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Current Password</label>
+        <div class="relative">
+          <input type="password" id="currentPassword" placeholder="Enter current password" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all pr-12"/>
+          <button type="button" id="toggleCurrentPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            <span class="material-icons text-xl">visibility_off</span>
+          </button>
+        </div>
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">New Password</label>
+        <div class="relative">
+          <input type="password" id="newPassword" placeholder="Enter new password" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all pr-12"/>
+          <button type="button" id="toggleNewPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+            <span class="material-icons text-xl">visibility_off</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="flex flex-col sm:flex-row gap-4">
+    <button type="submit" form="profileForm" class="flex-1 bg-primary hover:bg-primary-hover text-white font-semibold py-4 px-8 rounded-lg transition-all hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 flex items-center justify-center">
+      <span class="material-icons mr-2">save</span>
+      Save Changes
+    </button>
+    <button type="button" class="flex-1 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold py-4 px-8 rounded-lg transition-all flex items-center justify-center">
+      <span class="material-icons mr-2">cancel</span>
+      Cancel
+    </button>
+  </div>
+</div>
+
+<div id="toast" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-[400px] transition-transform duration-300 z-50">
+  <p id="toastMessage"></p>
+</div>
+
+<script>
+// Authentication check
+function checkAuth() {
+  const isLoggedIn = localStorage.getItem('healtekLoggedIn');
+  if (!isLoggedIn) {
+    window.location.href = 'login.html';
+    return false;
+  }
+  return true;
+}
+
+// Logout function
+function logout() {
+  localStorage.removeItem('healtekLoggedIn');
+  localStorage.removeItem('healtekUserData');
+  window.location.href = 'login.html';
+}
+
+// LocalStorage functions
+function loadProfileData() {
+  const profileData = JSON.parse(localStorage.getItem('healtekProfile') || '{}');
+  
+  // Load form data
+  document.getElementById('fullName').value = profileData.fullName || '';
+  document.getElementById('email').value = profileData.email || '';
+  document.getElementById('phone').value = profileData.phone || '';
+  document.getElementById('countryCode').value = profileData.countryCode || '+1';
+  document.getElementById('gender').value = profileData.gender || 'male';
+  document.getElementById('dob').value = profileData.dob || '';
+  document.getElementById('location').value = profileData.location || '';
+  document.getElementById('bio').value = profileData.bio || '';
+  
+  // Update profile header
+  document.getElementById('profileName').textContent = profileData.fullName || 'Your Name';
+  document.getElementById('profileEmail').textContent = profileData.email || 'your.email@example.com';
+  
+  // Load profile image
+  if (profileData.profileImage) {
+    document.getElementById('profileImageContainer').innerHTML = `<img src="${profileData.profileImage}" alt="Profile" class="w-full h-full object-cover"/>`;
+  }
+}
+
+function saveProfileData() {
+  const profileData = {
+    fullName: document.getElementById('fullName').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    countryCode: document.getElementById('countryCode').value,
+    gender: document.getElementById('gender').value,
+    dob: document.getElementById('dob').value,
+    location: document.getElementById('location').value,
+    bio: document.getElementById('bio').value,
+    profileImage: localStorage.getItem('healtekProfileImage') || null
+  };
+  
+  localStorage.setItem('healtekProfile', JSON.stringify(profileData));
+  
+  // Update profile header
+  document.getElementById('profileName').textContent = profileData.fullName || 'Your Name';
+  document.getElementById('profileEmail').textContent = profileData.email || 'your.email@example.com';
+}
+
+const uploadBtn = document.getElementById('uploadBtn');
+const photoInput = document.getElementById('photoInput');
+const profileImageContainer = document.getElementById('profileImageContainer');
+const form = document.getElementById('profileForm');
+const toggleCurrentPassword = document.getElementById('toggleCurrentPassword');
+const toggleNewPassword = document.getElementById('toggleNewPassword');
+const currentPassword = document.getElementById('currentPassword');
+const newPassword = document.getElementById('newPassword');
+
+// Load data when page loads
+document.addEventListener('DOMContentLoaded', () => {
+  if (checkAuth()) {
+    loadProfileData();
+  }
+});
+
+uploadBtn.addEventListener('click', () => {
+  photoInput.click();
+});
+
+photoInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const imageData = e.target.result;
+      profileImageContainer.innerHTML = `<img src="${imageData}" alt="Profile" class="w-full h-full object-cover"/>`;
+      localStorage.setItem('healtekProfileImage', imageData);
+      showToast('Profile photo updated!', 'success');
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+toggleCurrentPassword.addEventListener('click', () => {
+  const type = currentPassword.type === 'password' ? 'text' : 'password';
+  currentPassword.type = type;
+  toggleCurrentPassword.querySelector('.material-icons').textContent = type === 'password' ? 'visibility_off' : 'visibility';
+});
+
+toggleNewPassword.addEventListener('click', () => {
+  const type = newPassword.type === 'password' ? 'text' : 'password';
+  newPassword.type = type;
+  toggleNewPassword.querySelector('.material-icons').textContent = type === 'password' ? 'visibility_off' : 'visibility';
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  
+  if (!emailRegex.test(email)) {
+    showToast('Please enter a valid email address', 'error');
+    return;
+  }
+  
+  if (newPassword.value && newPassword.value.length < 6) {
+    showToast('New password must be at least 6 characters', 'error');
+    return;
+  }
+  
+  saveProfileData();
+  showToast('Profile updated successfully!', 'success');
+});
+
+function showToast(message, type) {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toastMessage');
+  toast.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg transition-transform duration-300 z-50 ${type === 'error' ? 'bg-red-500' : 'bg-green-500'} text-white`;
+  toastMessage.textContent = message;
+  toast.style.transform = 'translateX(0)';
+  setTimeout(() => toast.style.transform = 'translateX(400px)', 3000);
+}
+</script>
+</body></html>

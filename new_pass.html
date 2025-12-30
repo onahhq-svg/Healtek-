@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Healtek Set New Password</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', "Noto Sans", sans-serif;
+        }
+    </style>
+</head>
+<body>
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden font-display">
+<div class="layout-container flex h-full grow flex-col justify-center items-center">
+<!-- Main Card Container -->
+<div class="px-4 py-10 flex flex-1 justify-center items-center w-full">
+<div class="layout-content-container flex flex-col w-full max-w-[520px] bg-white dark:bg-[#1C2533] rounded-xl shadow-sm border border-[#e5e7eb] dark:border-[#2d3748] p-8 sm:p-10">
+<!-- Branding / Logo Placeholder -->
+<div class="flex justify-center mb-8">
+<div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">health_and_safety</span>
+</div>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-col gap-2 text-center mb-8">
+<h1 class="text-[#111318] dark:text-white text-3xl font-bold leading-tight tracking-tight">Set new password</h1>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-base font-normal leading-normal">Your password must be different from previously used passwords</p>
+</div>
+<!-- Form Fields -->
+<form id="resetForm" class="flex flex-col gap-6">
+<!-- Password Field -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111318] dark:text-white text-sm font-medium leading-normal">Password</label>
+<div class="flex w-full items-stretch rounded-lg group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-200">
+<input id="password" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg text-[#111318] dark:text-white dark:bg-[#252f3f] focus:outline-0 focus:ring-0 border border-[#dbdfe6] dark:border-[#4b5563] bg-white focus:border-primary dark:focus:border-primary h-12 placeholder:text-[#9ca3af] p-[15px] border-r-0 text-base font-normal leading-normal transition-colors" placeholder="Enter your new password" type="password" required/>
+<div class="text-[#616f89] dark:text-[#9ca3af] dark:bg-[#252f3f] cursor-pointer flex border border-[#dbdfe6] dark:border-[#4b5563] dark:border-l-[#4b5563] bg-white items-center justify-center px-4 rounded-r-lg border-l-0 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</div>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div class="flex flex-col gap-2">
+<label class="text-[#111318] dark:text-white text-sm font-medium leading-normal">Confirm password</label>
+<div class="flex w-full items-stretch rounded-lg group focus-within:ring-2 focus-within:ring-primary/20 transition-all duration-200">
+<input id="confirmPassword" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-l-lg text-[#111318] dark:text-white dark:bg-[#252f3f] focus:outline-0 focus:ring-0 border border-[#dbdfe6] dark:border-[#4b5563] bg-white focus:border-primary dark:focus:border-primary h-12 placeholder:text-[#9ca3af] p-[15px] border-r-0 text-base font-normal leading-normal transition-colors" placeholder="Confirm your new password" type="password" required/>
+<div class="text-[#616f89] dark:text-[#9ca3af] dark:bg-[#252f3f] cursor-pointer flex border border-[#dbdfe6] dark:border-[#4b5563] dark:border-l-[#4b5563] bg-white items-center justify-center px-4 rounded-r-lg border-l-0 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">visibility_off</span>
+</div>
+</div>
+</div>
+<!-- Checklists / Validation Rules -->
+<div class="flex flex-col gap-3 py-2">
+<div id="rule1" class="flex gap-x-3 items-center">
+<div class="h-5 w-5 rounded-full border border-[#dbdfe6] dark:border-[#4b5563] bg-transparent flex items-center justify-center">
+</div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-normal leading-normal">Must be at least 8 characters</p>
+</div>
+<div id="rule2" class="flex gap-x-3 items-center">
+<div class="h-5 w-5 rounded-full border border-[#dbdfe6] dark:border-[#4b5563] bg-transparent flex items-center justify-center">
+</div>
+<p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-normal leading-normal">Must contain one special character</p>
+</div>
+</div>
+<!-- Action Button -->
+<button type="submit" class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-blue-700 transition-colors shadow-sm mt-2">
+<span class="truncate">Reset password</span>
+</button>
+<!-- Back Link -->
+<div class="flex justify-center mt-2">
+<a class="inline-flex items-center gap-2 text-sm font-semibold text-[#616f89] dark:text-[#9ca3af] hover:text-[#111318] dark:hover:text-white transition-colors" href="login.html">
+<span class="material-symbols-outlined" style="font-size: 18px;">arrow_back</span>
+                                Back to login
+                            </a>
+</div>
+</form>
+</div>
+</div>
+<!-- Footer Image / Illustration (Optional visual filler for bottom of screen if desired, keeping it subtle) -->
+<div class="w-full h-2 bg-gradient-to-r from-transparent via-primary/20 to-transparent opacity-50 absolute bottom-0"></div>
+</div>
+</div>
+<div id="toast" class="fixed top-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-[400px] transition-transform duration-300 z-50">
+<p id="toastMessage"></p>
+</div>
+<script>
+const form = document.getElementById('resetForm');
+const password = document.getElementById('password');
+const confirmPassword = document.getElementById('confirmPassword');
+const rule1 = document.getElementById('rule1');
+const rule2 = document.getElementById('rule2');
+
+password.addEventListener('input', () => {
+  if (password.value.length >= 8) {
+    rule1.innerHTML = '<div class="h-5 w-5 rounded-full border border-primary bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size: 14px;">check</span></div><p class="text-[#111318] dark:text-white text-sm font-normal leading-normal">Must be at least 8 characters</p>';
+  } else {
+    rule1.innerHTML = '<div class="h-5 w-5 rounded-full border border-[#dbdfe6] dark:border-[#4b5563] bg-transparent flex items-center justify-center"></div><p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-normal leading-normal">Must be at least 8 characters</p>';
+  }
+  
+  if (/[!@#$%^&*]/.test(password.value)) {
+    rule2.innerHTML = '<div class="h-5 w-5 rounded-full border border-primary bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-white" style="font-size: 14px;">check</span></div><p class="text-[#111318] dark:text-white text-sm font-normal leading-normal">Must contain one special character</p>';
+  } else {
+    rule2.innerHTML = '<div class="h-5 w-5 rounded-full border border-[#dbdfe6] dark:border-[#4b5563] bg-transparent flex items-center justify-center"></div><p class="text-[#616f89] dark:text-[#9ca3af] text-sm font-normal leading-normal">Must contain one special character</p>';
+  }
+});
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  
+  if (password.value.length < 8) {
+    showToast('Password must be at least 8 characters', 'error');
+    return;
+  }
+  
+  if (!/[!@#$%^&*]/.test(password.value)) {
+    showToast('Password must contain a special character', 'error');
+    return;
+  }
+  
+  if (password.value !== confirmPassword.value) {
+    showToast('Passwords do not match', 'error');
+    return;
+  }
+  
+  showToast('Password reset successful!', 'success');
+  setTimeout(() => window.location.href = 'pass_reset.html', 1500);
+});
+
+function showToast(message, type) {
+  const toast = document.getElementById('toast');
+  const toastMessage = document.getElementById('toastMessage');
+  toast.className = `fixed top-4 right-4 px-6 py-3 rounded-lg shadow-lg transition-transform duration-300 z-50 ${type === 'error' ? 'bg-red-500' : 'bg-green-500'} text-white`;
+  toastMessage.textContent = message;
+  toast.style.transform = 'translateX(0)';
+  setTimeout(() => toast.style.transform = 'translateX(400px)', 3000);
+}
+</script>
+</body></html>
